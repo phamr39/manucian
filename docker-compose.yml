@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # The Ace Stream Engine
+  acestream:
+    build: .
+    image: acestream-engine
+    container_name: acestream-engine
+    restart: unless-stopped
+    ports:
+      # Expose the HTTP API port
+      - "6878:6878"
+    volumes:
+      # Persist cache data to disk to avoid redownloading
+      - ./acestream_cache:/opt/acestream/cache
+    command: /opt/acestream/acestreamengine --client-console --bind-all --http-port 6878 --cache-dir /opt/acestream/cache
+  # The Next.js Web App (Optional - if you want to run the web app in docker too)
+  # webapp:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.web
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - ACESTREAM_ENGINE_URL=http://acestream:6878
